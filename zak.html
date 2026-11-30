@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>html page</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+        <link rel="stylesheet" href="css.css"> 
+        <style>
+            body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #f4f6f9;    
+        }
+        .calculatrice {
+            background: #22252a;
+            padding: 10px;
+            box-shadow: 0 8px 20px rgba(59, 53, 53, 0.25);
+        }
+
+        #solution {
+            height: 52px;
+            font-size: 24px;
+            text-align: right;
+            padding: 0 12px;
+            margin-bottom: 14px;
+            border: none;
+            border-radius: 8px;
+            background-color: #141619;
+            color: #ffffff;
+            box-sizing: border-box;
+        }
+         .grille {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+        }
+                .chiffre {
+            background-color: aquamarine;
+            color: #111;
+        }
+
+        .operateur {
+            background-color: rgb(240, 32, 32);
+            color: #fff;
+        }
+
+        .action {
+            background-color: rgb(32, 240, 49);
+            color: #111;
+        }
+
+        .egal {
+            background-color: rgb(79, 160, 226);
+            color: #fff;
+            grid-column: span 2;
+        }
+
+        </style>
+        
+        
+        
+  
+    </head>
+    <body style="display: flex;    align-items: center;  flex-direction: column; background-color: gray;"  >
+      <h1>Calculatrice</h1>
+      <div class="calculatrice">
+        <input type="text" id="solution" readonly placeholder="0">
+        <div id="clavier" class="grille">
+            <button class="action">AC</button>
+            <button class="action">C</button>
+            <button class="operateur">/</button>
+            <button class="operateur">*</button>
+
+            <button class="chiffre">7</button>
+            <button class="chiffre">8</button>
+            <button class="chiffre">9</button>
+            <button class="operateur">-</button>
+
+            <button class="chiffre">4</button>
+            <button class="chiffre">5</button>
+            <button class="chiffre">6</button>
+            <button class="operateur">+</button>
+
+            <button class="chiffre">1</button>
+            <button class="chiffre">2</button>
+            <button class="chiffre">3</button>
+            <button class="chiffre">.</button>
+
+            <button class="chiffre">0</button>
+            <button class="egal">=</button>
+        </div>
+    </div>
+    
+     <!-- <table style="background-color: greenyellow; gap: 0px; display: grid; border: 3px;box-sizing: border-box;">
+        <tr>
+            <td >
+                <button style="background-color: rgb(32, 240, 49); size: 15px; border-color: rgb(79, 160, 226);align-self: center;"class="action">AC</button>
+            </td>
+            <td >
+                <button style="background-color: rgb(32, 240, 49); size: 15px; border-color: rgb(79, 160, 226);align-self: center;"class="action">C</button>
+            </td>
+            <td >
+                <button style="background-color: rgb(240, 32, 32); size: 15px;; border-color: rgb(219, 209, 102);align-self: center;"class="operation">/</button>
+            </td>
+            <td>
+                <button style="background-color: rgb(240, 32, 32); size: 15px;; border-color: rgb(219, 209, 102);align-self: center;" class="operation">*</button>
+            </td> 
+        </tr>
+        <tr>
+            <td>
+                <button style="background-color: aquamarine; size: 15px; border-color: black;align-self: center;">7</button>
+            </td> 
+            <td style="height: 48px;font-size: 18px;font-weight: bold;border: none;border-radius: 8px;cursor: pointer;transition: transform 0.08s ease, filter 0.15s ease;">
+                <button style="background-color: aquamarine; size: 15px; border-color: black;align-self: center;">8</button>
+            </td> 
+            <td style="height: 48px;font-size: 18px;font-weight: bold;border: none;border-radius: 8px;cursor: pointer;transition: transform 0.08s ease, filter 0.15s ease;">
+                <button style="background-color: aquamarine; size: 15px; border-color: black;align-self: center;">9</button>
+            </td>
+            <td style="height: 48px;font-size: 18px;font-weight: bold;border: none;border-radius: 8px;cursor: pointer;transition: transform 0.08s ease, filter 0.15s ease;">
+                <button style="background-color: rgb(240, 32, 32); size: 15px;; border-color: rgb(219, 209, 102);align-self: center;">-</button>
+            </td>
+            
+        </tr>
+        <tr>
+            <td style="height: 48px;font-size: 18px;font-weight: bold;border: none;border-radius: 8px;cursor: pointer;transition: transform 0.08s ease, filter 0.15s ease;">
+                <button style="background-color: aquamarine; size: 15px; border-color: black;align-self: center;">4</button>
+            </td>
+            <td style="height: 48px;font-size: 18px;font-weight: bold;border: none;border-radius: 8px;cursor: pointer;transition: transform 0.08s ease, filter 0.15s ease;">
+                <button style="background-color: aquamarine; size: 15px; border-color: black;align-self: center;">5</button>
+            </td>
+            <td style="height: 48px;font-size: 18px;font-weight: bold;border: none;border-radius: 8px;cursor: pointer;transition: transform 0.08s ease, filter 0.15s ease;">
+                <button style="background-color: aquamarine; size: 15px; border-color: black;align-self: center;">6</button>
+            </td>
+            <td style="height: 48px;font-size: 18px;font-weight: bold;border: none;border-radius: 8px;cursor: pointer;transition: transform 0.08s ease, filter 0.15s ease;">
+                <button style="background-color: rgb(240, 32, 32); size: 15px;; border-color: rgb(219, 209, 102);align-self: center;" class="operation">+</button>
+            </td>
+        </tr>
+        <tr>
+            <td style="height: 48px;font-size: 18px;font-weight: bold;border: none;border-radius: 8px;cursor: pointer;transition: transform 0.08s ease, filter 0.15s ease;">
+                <button style="background-color: aquamarine; size: 15px; border-color: black;align-self: center;">1</button>
+            </td>
+            <td style="height: 48px;font-size: 18px;font-weight: bold;border: none;border-radius: 8px;cursor: pointer;transition: transform 0.08s ease, filter 0.15s ease;">
+                <button style="background-color: aquamarine; size: 15px; border-color: black;align-self: center;">2</button>
+            </td>
+            <td style="height: 48px;font-size: 18px;font-weight: bold;border: none;border-radius: 8px;cursor: pointer;transition: transform 0.08s ease, filter 0.15s ease;">
+                <button style="background-color: aquamarine; size: 15px; border-color: black;align-self: center;">3</button>
+            </td>
+            <td style="height: 48px;font-size: 18px;font-weight: bold;border: none;border-radius: 8px;cursor: pointer;transition: transform 0.08s ease, filter 0.15s ease;">
+                <button style="background-color: aquamarine; size: 15px; border-color: black;align-self: center;">.</button>
+            </td>
+        </tr>
+        <tr>
+            <td style="height: 48px;font-size: 18px;font-weight: bold;border: none;border-radius: 8px;cursor: pointer;transition: transform 0.08s ease, filter 0.15s ease;">
+                <button style="background-color: aquamarine; size: 15px; border-color: black;align-self: center;">0</button>
+            </td>
+            <td style="height: 48px;font-size: 18px;font-weight: bold;border: none;border-radius: 8px;cursor: pointer;transition: transform 0.08s ease, filter 0.15s ease;grid-column: span 2;">
+                <button style="background-color: aquamarine; size: 15px; border-color: black;align-self: center;">=</button>
+            </td>
+
+        </tr>
+      
+      </table>-->
+          <script>
+        const ecran = document.getElementById("solution");
+        const boutons = document.querySelectorAll("#clavier button");
+
+        let expression = "";
+        let fini = false;
+
+        function estOperateur(c) {
+            return c === "+" || c === "-" || c === "*" || c === "/";
+        }
+
+        function calculer() {
+            while (estOperateur(expression.slice(-1)) || expression.slice(-1) === ".") {
+                expression = expression.slice(0, -1);
+            }
+
+            if (expression !== "") {
+                try {
+                    const resultat = Function("return " + expression)();
+
+                    if (Number.isFinite(resultat)) {
+                        expression = String(Math.round(resultat * 1e12) / 1e12);
+                    } else {
+                        expression = "Erreur";
+                    }
+                } catch (e) {
+                    expression = "Erreur";
+                }
+                fini = true;
+            }
+        }
+
+        boutons.forEach(function (bouton) {
+            bouton.addEventListener("click", function () {
+                const val = bouton.textContent.trim();
+                const dernier = expression.slice(-1);
+
+                if (expression === "Erreur") {
+                    expression = "";
+                }
+
+                if (val === "AC") {
+                    expression = "";
+                    fini = false;
+                } else if (val === "C") {
+                    expression = expression.slice(0, -1);
+                    fini = false;
+                } else if (val === "=") {
+                    calculer();
+                } else if (estOperateur(val)) {
+                    fini = false;
+                    if (expression === "") {
+                        if (val === "-") {
+                            expression = "-";
+                        }
+                    } else if (estOperateur(dernier)) {
+                        expression = expression.slice(0, -1) + val;
+                    } else {
+                        expression += val;
+                    }
+                } else if (val === ".") {
+                    if (fini) {
+                        expression = "0.";
+                        fini = false;
+                    } else {
+                        const nombres = expression.split(/[+\-*\/]/);
+                        const nombreActuel = nombres[nombres.length - 1];
+
+                        if (nombreActuel.includes(".")) {
+                            // on ne fait rien
+                        } else if (nombreActuel === "") {
+                            expression += "0.";
+                        } else {
+                            expression += ".";
+                        }
+                    }
+                } else {
+                    if (fini) {
+                        expression = "";
+                        fini = false;
+                    }
+                    expression += val;
+                }
+
+                ecran.value = expression;
+            });
+        });
+       </script>
+
+        <script src="img/javascript.js"></script>
+
+
+
+    </body>  
+         
+</html>
